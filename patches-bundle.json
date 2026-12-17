@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-17T00:51:25",
-  "description": "## 1.0.0 (2026-12-17)\n\n### ✨ New Features\n\n* hide live chat ([c1ba129](https://github.com/DeclanSC/yt-patch/commit/c1ba129d3a6aa46c547db2f3bf17ea5305afec13))",
-  "download_url": "https://github.com/DeclanSC/yt-patch/releases/download/v1.0.0/patches-1.0.0.mpp",
+  "created_at": "2026-12-17T00:58:57",
+  "description": "## [1.0.1](https://github.com/DeclanSC/yt-patch/compare/v1.0.0...v1.0.1) (2026-12-17)\n\n### 🐛 Bug Fixes\n\n* decode layouts ([ece759e](https://github.com/DeclanSC/yt-patch/commit/ece759e889a8b162b7cbaeca7419ccd31bbcf89c))",
+  "download_url": "https://github.com/DeclanSC/yt-patch/releases/download/v1.0.1/patches-1.0.1.mpp",
   "signature_download_url": "",
-  "version": "1.0.0"
+  "version": "1.0.1"
 }
