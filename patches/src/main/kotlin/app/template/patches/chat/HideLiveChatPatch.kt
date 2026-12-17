@@ -3,6 +3,8 @@ package app.template.patches.chat
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
+import app.morphe.patcher.patch.decode
+import app.morphe.patcher.patch.resourceFile
 import app.morphe.patcher.patch.resourcePatch
 import org.w3c.dom.Element
 
@@ -30,12 +32,10 @@ val hideLiveChatPatch = resourcePatch(
 
     execute {
         var count = 0
-        get("res").listFiles().orEmpty()
-            .filter { it.name.startsWith("layout") }
-            .flatMap { it.listFiles().orEmpty().toList() }
-            .filter { file -> ids.any { it in file.readText() } }
-            .forEach { file ->
-                document("res/${file.parentFile.name}/${file.name}").use { doc ->
+        decode("res/layout*")
+            .filter { path -> ids.any { it in resourceFile(path).readText() } }
+            .forEach { path ->
+                document(path).use { doc ->
                     val nodes = doc.getElementsByTagName("*")
                     for (i in 0 until nodes.length) {
                         val e = nodes.item(i) as Element
